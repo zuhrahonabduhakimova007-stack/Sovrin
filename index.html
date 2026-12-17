@@ -3,101 +3,70 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SovrinOfficialBot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sovrin</title>
 <style>
-body {
-  margin: 0;
-  background: #10172a;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 25px 15px;
-}
-h1 { color: #ffd34e; }
-.card {
-  background: #202c45;
-  padding: 20px;
-  margin: 15px auto;
-  border-radius: 15px;
-  max-width: 350px;
-}
-button {
-  background: #ffd34e;
-  color: #172033;
-  border: 0;
-  padding: 13px 22px;
-  border-radius: 10px;
-  font-weight: bold;
-  margin: 8px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#100d18;color:white;font-family:Arial;text-align:center}
+header{padding:25px;background:#24172d;border-bottom:2px solid gold}
+h1{color:#ffd45c;font-size:32px}
+main{padding:18px;max-width:520px;margin:auto}
+.balance{background:#35243d;padding:20px;border-radius:18px;color:#ffdf75;font-size:22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+button{border:1px solid #d5a83d;border-radius:14px;padding:18px 8px;background:#30213a;color:white;font-size:16px}
+button:active{background:#59405e}
+#result{margin:20px;padding:15px;background:#24172d;border-radius:12px}
+footer{padding:20px;color:#cbbdce}
 </style>
 </head>
 <body>
-
-<h1>✨ SovrinOfficialBot</h1>
-<p>Bilimingni sinab ko‘r va virtual tangalar yig‘!</p>
-
-<div class="card">
-  <h2>💰 Hamyon</h2>
-  <h1><span id="coins">0</span> 🪙</h1>
-  <button onclick="daily()">Kunlik +100</button>
+<header>
+<h1>🎁 SOVRIN</h1>
+<p>O‘yna, bilim ol va virtual ball yig‘!</p>
+</header>
+<main>
+<div class="balance">💎 Ballaringiz: <span id="coins">0</span></div>
+<div class="grid">
+<button onclick="daily()">🎁 Kunlik bonus</button>
+<button onclick="quiz()">🧠 Bilim testi</button>
+<button onclick="game()">🎮 Son topish</button>
+<button onclick="show('🏆 Reyting tez orada!')">🏆 Reyting</button>
+<button onclick="show('👥 Do‘st taklif qilish tez orada!')">👥 Do‘st taklif</button>
+<button onclick="show('🎁 Sovg‘alar bo‘limi tez orada!')">🎁 Sovg‘alar</button>
+<button onclick="show('📢 Rasmiy kanal tez orada qo‘shiladi!')">📢 Kanal</button>
+<button onclick="show('📖 Sovrin saytiga xush kelibsiz!')">📖 Qo‘llanma</button>
 </div>
-
-<div class="card">
-  <h2>🧠 Savol</h2>
-  <p>O‘zbekiston poytaxti qaysi?</p>
-  <button onclick="answer('Toshkent')">Toshkent</button>
-  <button onclick="answer('Samarqand')">Samarqand</button>
-  <p id="result"></p>
-</div>
-
-<div class="card">
-  <h2>🎮 O‘yin</h2>
-  <p>1 dan 5 gacha son toping!</p>
-  <input id="guess" type="number" min="1" max="5">
-  <button onclick="play()">Tekshirish</button>
-  <p id="game"></p>
-</div>
-
+<div id="result">Sovringa xush kelibsiz!</div>
+</main>
+<footer>© Sovrin | Virtual ballar</footer>
 <script>
-let coins = Number(localStorage.getItem("sovrinCoins")) || 0;
-function update() {
-  document.getElementById("coins").textContent = coins;
-  localStorage.setItem("sovrinCoins", coins);
+let coins=Number(localStorage.getItem('sovrinCoins')||0);
+function update(){
+document.getElementById('coins').textContent=coins;
+localStorage.setItem('sovrinCoins',coins);
 }
-function daily() {
-  let today = new Date().toDateString();
-  if (localStorage.getItem("sovrinDaily") === today) {
-    alert("Bugungi bonusni oldingiz!");
-    return;
-  }
-  coins += 100;
-  localStorage.setItem("sovrinDaily", today);
-  update();
+function add(n){coins+=n;update()}
+function show(t){document.getElementById('result').textContent=t}
+function daily(){
+let today=new Date().toDateString();
+if(localStorage.getItem('sovrinDay')===today){show('Kunlik bonusingizni oldingiz!');return}
+add(100);
+localStorage.setItem('sovrinDay',today);
+show('Tabriklaymiz! +100 virtual ball 🎉');
 }
-function answer(a) {
-  if (a === "Toshkent") {
-    coins += 10;
-    document.getElementById("result").textContent = "To‘g‘ri! +10 tanga";
-  } else {
-    document.getElementById("result").textContent = "Noto‘g‘ri, yana urinib ko‘ring!";
-  }
-  update();
+function quiz(){
+let a=prompt('Savol: O‘zbekiston poytaxti qaysi shahar?');
+if(a && a.trim().toLowerCase()==='toshkent'){
+add(20);show('To‘g‘ri! +20 virtual ball 🎉');
+}else show('Javob noto‘g‘ri. Yana urinib ko‘ring!');
 }
-function play() {
-  let n = Math.floor(Math.random() * 5) + 1;
-  let g = Number(document.getElementById("guess").value);
-  if (g === n) {
-    coins += 5;
-    document.getElementById("game").textContent = "Topdingiz! +5 tanga";
-  } else {
-    document.getElementById("game").textContent = "Bu safar topilmadi. Son: " + n;
-  }
-  update();
+function game(){
+let n=Math.floor(Math.random()*5)+1;
+let a=prompt('1 dan 5 gacha son toping!');
+if(Number(a)===n){add(10);show('Topdingiz! +10 virtual ball 🎉')}
+else show('Bu safar topolmadingiz. Yana urinib ko‘ring!');
 }
 update();
 </script>
-
 </body>
 </html>
