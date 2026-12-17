@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SovrinOfficialBot</title>
+<style>
+body {
+  margin: 0;
+  background: #10172a;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 25px 15px;
+}
+h1 { color: #ffd34e; }
+.card {
+  background: #202c45;
+  padding: 20px;
+  margin: 15px auto;
+  border-radius: 15px;
+  max-width: 350px;
+}
+button {
+  background: #ffd34e;
+  color: #172033;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin: 8px;
+}
+</style>
+</head>
+<body>
+
+<h1>✨ SovrinOfficialBot</h1>
+<p>Bilimingni sinab ko‘r va virtual tangalar yig‘!</p>
+
+<div class="card">
+  <h2>💰 Hamyon</h2>
+  <h1><span id="coins">0</span> 🪙</h1>
+  <button onclick="daily()">Kunlik +100</button>
+</div>
+
+<div class="card">
+  <h2>🧠 Savol</h2>
+  <p>O‘zbekiston poytaxti qaysi?</p>
+  <button onclick="answer('Toshkent')">Toshkent</button>
+  <button onclick="answer('Samarqand')">Samarqand</button>
+  <p id="result"></p>
+</div>
+
+<div class="card">
+  <h2>🎮 O‘yin</h2>
+  <p>1 dan 5 gacha son toping!</p>
+  <input id="guess" type="number" min="1" max="5">
+  <button onclick="play()">Tekshirish</button>
+  <p id="game"></p>
+</div>
+
+<script>
+let coins = Number(localStorage.getItem("sovrinCoins")) || 0;
+function update() {
+  document.getElementById("coins").textContent = coins;
+  localStorage.setItem("sovrinCoins", coins);
+}
+function daily() {
+  let today = new Date().toDateString();
+  if (localStorage.getItem("sovrinDaily") === today) {
+    alert("Bugungi bonusni oldingiz!");
+    return;
+  }
+  coins += 100;
+  localStorage.setItem("sovrinDaily", today);
+  update();
+}
+function answer(a) {
+  if (a === "Toshkent") {
+    coins += 10;
+    document.getElementById("result").textContent = "To‘g‘ri! +10 tanga";
+  } else {
+    document.getElementById("result").textContent = "Noto‘g‘ri, yana urinib ko‘ring!";
+  }
+  update();
+}
+function play() {
+  let n = Math.floor(Math.random() * 5) + 1;
+  let g = Number(document.getElementById("guess").value);
+  if (g === n) {
+    coins += 5;
+    document.getElementById("game").textContent = "Topdingiz! +5 tanga";
+  } else {
+    document.getElementById("game").textContent = "Bu safar topilmadi. Son: " + n;
+  }
+  update();
+}
+update();
+</script>
+
+</body>
+</html>
